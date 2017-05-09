@@ -35,11 +35,15 @@ Our controllers are inheriting from Grafana's MericsPanelCtrl that has listeners
 ```
 onDataReceived(dataList)
 ```
-image - set events
 will run when new data is received. There are also other functions such as loading snapshots or implementing custom options for your plugin.
 
+The controller has a constructor where for example angular's scope is injected. We are also injecting for example variableSrv that is needed for handling variables. The panelDefaults variable is set as panel settings. These are used when adding user options for the panel.
 ![ctrl](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/ctrl.png)
+
+Setting events.
 ![ctrl](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/setevents.png)
+
+We also have to set the html-file for the panel as such:
 ![set html](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/sethtmlctrl.png)
 
 ## HTML
