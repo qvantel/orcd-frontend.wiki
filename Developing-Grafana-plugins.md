@@ -27,9 +27,9 @@ Our plugin directory has the following structure:
 We are using grunt to transpile the js-files in src to dist. Grafana uses the dist folder, so everything needed for the plugin has to be copied there.
 
 ## Grafana's SDK
-From [here](https://github.com/grafana/grafana/blob/master/public/app/plugins/sdk.ts) we are importing Grafana's SDK that has panel-controller-classes and support for designing for both dark and light theme. As you can see here we are exporting our implemented controller as Grafana's PanelCtrl, which will make sure that our controller is set as the controller for the plugin-panel.
+From [here](https://github.com/grafana/grafana/blob/master/public/app/plugins/sdk.ts) we are importing Grafana's SDK that has panel-controller-classes and support for designing for both dark and light theme. As you can see here we are exporting our implemented controller as Grafana's PanelCtrl, which will make sure that our controller is set as the controller for the plugin-panel. This is done in module.js.
 
-![](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/modulsjs.png)
+![module.js](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/modulsjs.png)
 
 Our controllers are inheriting from Grafana's MericsPanelCtrl that has listeners and functions for receiving data from a Grafana datasource. For example the function:
 ```
