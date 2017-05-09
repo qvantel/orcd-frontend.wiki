@@ -6,7 +6,7 @@ The basic structure and style for developing Grafana plugins can be found [here]
 We have used npm and Grunt for automatic builds. The plugins are written in an ES6 standard in JavaScript and all code is transpiled into an ES5 standard with [babel](https://babeljs.io/) and bundled using [Browserify](http://browserify.org/) to work with Grafana. 
 
 Our plugin code has the following structure:
-
+```
 <plugin folder>
   |--images
        |--<images>
@@ -23,3 +23,4 @@ Our plugin code has the following structure:
   |--package.json // For npm
   |--plugin.json // For grafana
   |--README.md
+```
