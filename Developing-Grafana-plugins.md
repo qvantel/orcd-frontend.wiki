@@ -49,7 +49,7 @@ We also have to set the html-file for the panel as such:
 ## HTML
 The HTML is connected to the controller and can be used with angular directives. The controller's variables can be accessed with the ctrl.-prefix. 
 
-image - Show angular directive
+For examples see [Heatmap](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/src/module.html) and [GeoMap](https://github.com/flygare/orcd-frontend/blob/master/geomap_panel/src/module.html).
 
 ## D3 library
 To include [D3](https://github.com/d3/d3) the library has to be present in the dist directory to be found when the plugin is loaded in Grafana. We have solved this by adding D3 as a dependency in the **src-folder**. This means that 
