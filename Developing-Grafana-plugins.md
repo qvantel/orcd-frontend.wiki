@@ -1,0 +1,1 @@
+We have developed two Grafana plugins. Our research about developing plugins for Grafana has been done using [Grafana's documentation](https://grafana.com/) and by looking at source code from Grafana and other plugins.
