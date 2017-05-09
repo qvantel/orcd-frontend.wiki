@@ -38,8 +38,9 @@ onDataReceived(dataList)
 image - set events
 will run when new data is received. There are also other functions such as loading snapshots or implementing custom options for your plugin.
 
-image - Show constructor and what can be included.
-image - Show loading module.html
+![ctrl](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/ctrl.png)
+![ctrl](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/setevents.png)
+![set html](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/sethtmlctrl.png)
 
 ## HTML
 The HTML is connected to the controller and can be used with angular directives. The controller's variables can be accessed with the ctrl.-prefix. 
