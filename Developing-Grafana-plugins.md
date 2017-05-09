@@ -5,7 +5,7 @@ The basic structure and style for developing Grafana plugins can be found [here]
 
 We have used npm and Grunt for automatic builds. The plugins are written in an ES6 standard in JavaScript and all code is transpiled into an ES5 standard with [babel](https://babeljs.io/) and bundled using [Browserify](http://browserify.org/) to work with Grafana. 
 
-Our plugin code has the following structure:
+Our plugin directory has the following structure:
 ```
 <plugin folder>
   |--images
@@ -24,3 +24,42 @@ Our plugin code has the following structure:
   |--plugin.json // For grafana
   |--README.md
 ```
+We are using grunt to transpile the js-files in src to dist. Grafana uses the dist folder, so everything needed for the plugin has to be copied there.
+
+## Grafana's SDK
+From [here](https://github.com/grafana/grafana/blob/master/public/app/plugins/sdk.ts) we are importing Grafana's SDK that has panel-controller-classes and support for designing for both dark and light theme. As you can see here we are exporting our implemented controller as Grafana's PanelCtrl, which will make sure that our controller is set as the controller for the plugin-panel.
+
+image
+
+Our controllers are inheriting from Grafana's MericsPanelCtrl that has listeners and functions for receiving data from a Grafana datasource. For example the function:
+```
+onDataReceived(dataList)
+```
+image - set events
+will run when new data is received. There are also other functions such as loading snapshots or implementing custom options for your plugin.
+
+image - Show constructor and what can be included.
+image - Show loading module.html
+
+## HTML
+The HTML is connected to the controller and can be used with angular directives. The controller's variables can be accessed with the ctrl.-prefix. 
+
+image - Show angular directive
+
+## D3 library
+To include [D3](https://github.com/d3/d3) the library has to be present in the dist directory to be found when the plugin is loaded in Grafana. We have solved this by adding D3 as a dependency in the **src-folder**. This means that 
+```
+npm install
+```
+has to be run inside the src-folder once for the panel to find D3. We have chosen to add [grunt-auto-install](https://www.npmjs.com/package/grunt-auto-install) to our Grunt. When Grunt is run npm will be run first. This is for production. For development we have also defined another grunt-task that can be run without running npm install. You can see our Gruntfile [here](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/Gruntfile.js).
+
+## Templates
+By defining templates in Grafana data can be shared between different plugins. For example in our dashboard we share data between our own plugins and Grafana'a graph plugin. These templates are setup by an admin user. The templates used in our plugins are described in our plugins readmes. However, we also wanted the functionality to select a certain product or country by clicking in our panel. To do this we implemented our own TemplateHandler for creating variables programatically. The code to the TemplateHandler-class can be found [here](https://github.com/flygare/orcd-frontend/blob/master/geomap_panel/src/templateHandler.js).
+
+**Write here, Rasmus**
+
+
+
+
+
+
