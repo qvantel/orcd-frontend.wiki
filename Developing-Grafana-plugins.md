@@ -7,7 +7,6 @@ We have used npm and Grunt for automatic builds. The plugins are written in an E
 
 Our plugin code has the following structure:
 
-´´´
 <plugin folder>
   |--images
        |--<images>
@@ -24,4 +23,3 @@ Our plugin code has the following structure:
   |--package.json // For npm
   |--plugin.json // For grafana
   |--README.md
-´´´
