@@ -1,4 +1,4 @@
-We have developed two Grafana plugins. Our research about developing plugins for Grafana has been done using [Grafana's documentation](https://grafana.com/) and by looking at source code from Grafana and other plugins.
+We have developed three Grafana plugins. Our research about developing plugins for Grafana has been done using [Grafana's documentation](https://grafana.com/) and by looking at source code from Grafana and other plugins.
 
 ## Structure
 The basic structure and style for developing Grafana plugins can be found [here](http://docs.grafana.org/plugins/developing/development/).
