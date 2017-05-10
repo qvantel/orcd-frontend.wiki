@@ -37,7 +37,11 @@ onDataReceived(dataList)
 ```
 will run when new data is received. There are also other functions such as loading snapshots or implementing custom options for your plugin.
 
-The controller has a constructor where for example angular's scope is injected. We are also injecting for example variableSrv that is needed for handling variables. The panelDefaults variable is set as panel settings that are available as this.panel.<setting-name>. These are used when adding user options for the panel and will be saved together with the panel.
+The controller has a constructor where for example angular's scope is injected. We are also injecting for example variableSrv that is needed for handling variables. The panelDefaults variable is set as panel settings that are available as: 
+```
+this.panel.<setting-name>
+```
+These are used when adding user options for the panel and will be saved together with the panel.
 ![ctrl](https://github.com/flygare/orcd-frontend/blob/master/heatmap_panel/images/ctrl.png)
 
 Setting events.
